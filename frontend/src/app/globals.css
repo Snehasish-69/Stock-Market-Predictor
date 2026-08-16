@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  --background: #070B14;
+  --foreground: #F1F5F9;
+  --card: rgba(17, 24, 39, 0.65);
+  --card-foreground: #F1F5F9;
+  --primary: #10B981;
+  --primary-foreground: #0B1220;
+  --secondary: #111827;
+  --accent: #22D3EE;
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+  --border: rgba(148, 163, 184, 0.14);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --body-gradient-1: rgba(16, 185, 129, 0.14);
+  --body-gradient-2: rgba(34, 211, 238, 0.1);
+  --body-gradient-3: rgba(16, 185, 129, 0.08);
+  --glass-from: rgba(255, 255, 255, 0.07);
+  --glass-to: rgba(255, 255, 255, 0.02);
+  --glass-strong-from: rgba(17, 24, 39, 0.9);
+  --glass-strong-to: rgba(11, 18, 32, 0.95);
+  --tooltip-bg: rgba(17, 24, 39, 0.95);
+  --tooltip-border: rgba(148, 163, 184, 0.2);
+  --scrollbar-thumb: rgba(148, 163, 184, 0.3);
+  --gauge-inner: #0B1220;
+  --gauge-needle: #F1F5F9;
+  --chart-grid: rgba(148, 163, 184, 0.1);
+  --chart-axis: #94A3B8;
+  --chart-axis-line: rgba(148, 163, 184, 0.2);
+  --surface-muted: rgba(30, 41, 59, 0.35);
+  --danger-text: #F87171;
+}
+
+[data-theme="light"] {
+  --background: #F1F5F9;
+  --foreground: #0F172A;
+  --card: rgba(255, 255, 255, 0.85);
+  --card-foreground: #0F172A;
+  --primary: #059669;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E2E8F0;
+  --accent: #0891B2;
+  --muted: #E2E8F0;
+  --muted-foreground: #64748B;
+  --border: rgba(15, 23, 42, 0.1);
+  --input-bg: #FFFFFF;
+  --body-gradient-1: rgba(16, 185, 129, 0.08);
+  --body-gradient-2: rgba(34, 211, 238, 0.06);
+  --body-gradient-3: rgba(16, 185, 129, 0.04);
+  --glass-from: rgba(255, 255, 255, 0.85);
+  --glass-to: rgba(255, 255, 255, 0.65);
+  --glass-strong-from: rgba(255, 255, 255, 0.95);
+  --glass-strong-to: rgba(248, 250, 252, 0.98);
+  --tooltip-bg: rgba(255, 255, 255, 0.98);
+  --tooltip-border: rgba(15, 23, 42, 0.12);
+  --scrollbar-thumb: rgba(100, 116, 139, 0.35);
+  --gauge-inner: #F8FAFC;
+  --gauge-needle: #0F172A;
+  --chart-grid: rgba(15, 23, 42, 0.08);
+  --chart-axis: #64748B;
+  --chart-axis-line: rgba(15, 23, 42, 0.12);
+  --surface-muted: rgba(226, 232, 240, 0.7);
+  --danger-text: #DC2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, var(--body-gradient-1), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, var(--body-gradient-2), transparent),
+    radial-gradient(ellipse 50% 30% at 0% 100%, var(--body-gradient-3), transparent);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@layer utilities {
+  .glass {
+    background: linear-gradient(135deg, var(--glass-from) 0%, var(--glass-to) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .glass-strong {
+    background: linear-gradient(135deg, var(--glass-strong-from) 0%, var(--glass-strong-to) 100%);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #10B981 0%, #22D3EE 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-emerald {
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.15);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 40px rgba(34, 211, 238, 0.12);
+  }
+}
+
+/* Form fields — black text for readability on muted backgrounds */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]),
+textarea,
+select {
+  color: #000000;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"])::placeholder,
+textarea::placeholder {
+  color: rgba(148, 163, 184, 0.6);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #000000;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Recharts tooltip */
+.recharts-default-tooltip {
+  background: var(--tooltip-bg) !important;
+  border: 1px solid var(--tooltip-border) !important;
+  border-radius: 8px !important;
+  color: var(--foreground) !important;
+}

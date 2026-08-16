@@ -1,0 +1,25 @@
+# AlphaMind AI Backend — lite install (Docker + local)
+# Compatible with Python 3.11–3.13
+fastapi>=0.115.0,<0.116
+uvicorn[standard]>=0.34.0,<0.35
+python-multipart>=0.0.20
+pydantic>=2.10.0,<3
+pydantic-settings>=2.7.0,<3
+email-validator>=2.2.0
+sqlalchemy[asyncio]>=2.0.36,<2.1
+aiosqlite>=0.20.0
+asyncpg>=0.30.0
+psycopg2-binary>=2.9.10
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=4.2.0,<5
+httpx>=0.28.0
+yfinance>=0.2.51
+pandas>=2.2.0
+numpy>=2.1.0
+scikit-learn>=1.6.0
+xgboost>=2.1.0
+lightgbm>=4.5.0
+python-dotenv>=1.0.1
+pytest>=8.3.0
+pytest-asyncio>=0.25.0
